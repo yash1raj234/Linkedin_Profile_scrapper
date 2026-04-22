@@ -1,0 +1,18 @@
+{
+	"$schema": "https://apify.com/schemas/v1/actor.ide.json",
+	"actorSpecification": 1,
+	"name": "linkedin-profile-scraper",
+	"title": "LinkedIn Profile Scraper",
+	"description": "Enterprise-grade LinkedIn profile scraper. Extract complete profile data including work history, education, skills, contact info, and certifications. Supports direct profile URLs and keyword search. Perfect for lead generation, recruitment, and research.",
+	"version": "0.1",
+	"meta": {
+		"templateId": "ts-crawlee-playwright-chrome",
+		"generatedBy": "Claude Code with Claude Sonnet 4.6"
+	},
+	"input": "./input_schema.json",
+	"output": "./output_schema.json",
+	"storages": {
+		"dataset": "./dataset_schema.json"
+	},
+	"dockerfile": "../Dockerfile"
+}

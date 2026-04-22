@@ -1,0 +1,76 @@
+{
+	"$schema": "https://apify.com/schemas/v1/input.ide.json",
+	"title": "LinkedIn Profile Scraper",
+	"type": "object",
+	"schemaVersion": 1,
+	"properties": {
+		"profileUrls": {
+			"title": "Profile URLs",
+			"type": "array",
+			"description": "List of LinkedIn profile URLs to scrape directly. Use this OR searchQuery, not both.",
+			"editor": "stringList",
+			"prefill": ["https://www.linkedin.com/in/satya-nadella/"],
+			"example": ["https://www.linkedin.com/in/satya-nadella/", "https://www.linkedin.com/in/sundarpichai/"]
+		},
+		"searchQuery": {
+			"title": "Search Query",
+			"type": "string",
+			"description": "Keyword search to find LinkedIn profiles (e.g. 'Python Developer India', 'VP Engineering San Francisco'). Used when profileUrls is not provided.",
+			"editor": "textfield",
+			"example": "Python Developer India"
+		},
+		"maxResults": {
+			"title": "Maximum Results",
+			"type": "integer",
+			"description": "Maximum number of profiles to scrape. For search queries, the scraper will paginate until this limit is reached.",
+			"default": 50,
+			"minimum": 1,
+			"maximum": 1000,
+			"unit": "profiles"
+		},
+		"includeContactInfo": {
+			"title": "Include Contact Info",
+			"type": "boolean",
+			"description": "Extract contact information (email, phone, website, Twitter). Requires clicking the 'Contact info' modal — only works when logged in via sessionCookies.",
+			"default": true,
+			"groupCaption": "Data Fields",
+			"groupDescription": "Choose which sections to extract from each profile."
+		},
+		"includeWorkHistory": {
+			"title": "Include Work History",
+			"type": "boolean",
+			"description": "Extract full work experience including titles, companies, dates, and descriptions.",
+			"default": true
+		},
+		"includeEducation": {
+			"title": "Include Education",
+			"type": "boolean",
+			"description": "Extract education history including institutions, degrees, and years.",
+			"default": true
+		},
+		"includeSkills": {
+			"title": "Include Skills",
+			"type": "boolean",
+			"description": "Extract the skills listed on the profile.",
+			"default": true
+		},
+		"sessionCookies": {
+			"title": "Session Cookies (Optional)",
+			"type": "array",
+			"description": "LinkedIn session cookies for authenticated scraping. Enables contact info, full experience history, and avoids login walls. Add your 'li_at' and 'JSESSIONID' cookies here.",
+			"editor": "json",
+			"example": [
+				{ "name": "li_at", "value": "YOUR_LI_AT_VALUE", "domain": ".linkedin.com", "path": "/" },
+				{ "name": "JSESSIONID", "value": "YOUR_JSESSIONID_VALUE", "domain": ".linkedin.com", "path": "/" }
+			]
+		},
+		"proxyConfiguration": {
+			"title": "Proxy Configuration",
+			"type": "object",
+			"description": "Configure Apify proxy for IP rotation. Highly recommended for production scraping to avoid IP bans.",
+			"editor": "proxy",
+			"default": { "useApifyProxy": false }
+		}
+	},
+	"required": []
+}

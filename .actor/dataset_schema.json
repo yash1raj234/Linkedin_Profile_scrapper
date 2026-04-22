@@ -1,0 +1,74 @@
+{
+	"$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+	"actorSpecification": 1,
+	"fields": {},
+	"views": {
+		"overview": {
+			"title": "Overview",
+			"transformation": {
+				"fields": [
+					"profile_picture",
+					"full_name",
+					"headline",
+					"current_position",
+					"current_company",
+					"location",
+					"country",
+					"profile_url",
+					"connections_count",
+					"followers_count",
+					"scraped_at"
+				]
+			},
+			"display": {
+				"component": "table",
+				"properties": {
+					"profile_picture": {
+						"label": "Photo",
+						"format": "image"
+					},
+					"full_name": {
+						"label": "Name",
+						"format": "text"
+					},
+					"headline": {
+						"label": "Headline",
+						"format": "text"
+					},
+					"current_position": {
+						"label": "Position",
+						"format": "text"
+					},
+					"current_company": {
+						"label": "Company",
+						"format": "text"
+					},
+					"location": {
+						"label": "Location",
+						"format": "text"
+					},
+					"country": {
+						"label": "Country",
+						"format": "text"
+					},
+					"profile_url": {
+						"label": "Profile URL",
+						"format": "link"
+					},
+					"connections_count": {
+						"label": "Connections",
+						"format": "text"
+					},
+					"followers_count": {
+						"label": "Followers",
+						"format": "text"
+					},
+					"scraped_at": {
+						"label": "Scraped At",
+						"format": "date"
+					}
+				}
+			}
+		}
+	}
+}
